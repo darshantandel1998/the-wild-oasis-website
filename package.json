@@ -9,9 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "@supabase/supabase-js": "^2.93.3",
+    "date-fns": "^4.1.0",
     "react": "^18",
+    "react-day-picker": "^9.13.0",
     "react-dom": "^18",
-    "next": "14.2.35"
+    "next": "14.2.35",
+    "next-auth": "^5.0.0-beta.30"
   },
   "devDependencies": {
     "postcss": "^8",
