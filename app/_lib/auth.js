@@ -9,10 +9,10 @@ const authConfig = {
       clientSecret: process.env.AUTH_GOOGLE_SECRET,
     }),
   ],
+  session: {
+    strategy: "jwt",
+  },
   callbacks: {
-    authorized({ auth }) {
-      return !!auth?.user;
-    },
     async signIn({ user }) {
       try {
         const existingGuest = await getGuest(user.email);
@@ -27,9 +27,15 @@ const authConfig = {
         return false;
       }
     },
-    async session({ session }) {
-      const guest = await getGuest(session.user.email);
-      session.user.guestId = guest.id;
+    async jwt({ token, user }) {
+      if (user) {
+        const guest = await getGuest(user.email);
+        token.guestId = guest.id;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      session.user.guestId = token.guestId;
       return session;
     },
   },
